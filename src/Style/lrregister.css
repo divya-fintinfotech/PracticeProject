@@ -1,0 +1,305 @@
+/* ===== GLOBAL ===== */
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background-color: #f4f6fb;
+}
+
+/* ===== LAYOUT ===== */
+
+.main-wrapper {
+  display: flex;
+}
+
+.content-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== SIDEBAR ===== */
+
+.sidebar {
+  width: 260px;
+  background: #1f2a63;
+  min-height: 100vh;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sidebar-header {
+  padding: 18px 22px;
+  font-size: 20px;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar-menu {
+  padding: 15px 20px;
+}
+
+/* Reports Title */
+.menu-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-size: 15px;
+  padding: 10px 0;
+  transition: 0.3s;
+}
+
+.menu-title:hover {
+  opacity: 0.85;
+}
+
+/* Arrow */
+.arrow {
+  transition: transform 0.3s ease;
+}
+
+.rotate {
+  transform: rotate(180deg);
+}
+
+/* Submenu */
+.submenu {
+  margin-top: 8px;
+  padding-left: 10px;
+}
+
+.submenu-item {
+  padding: 10px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.submenu-item:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.active-menu {
+  background: #ffffff;
+  color: #1f2a63;
+  font-weight: 500;
+}
+
+/* Bottom User Section */
+.user-section {
+  background: #151a45;
+  padding: 15px;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* ===== HEADER ===== */
+
+.top-header {
+  background: #ffffff;
+  padding: 18px 25px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+/* ===== PAGE CONTENT ===== */
+
+.page-content {
+  padding: 20px 25px;
+}
+
+/* ===== FILTER SECTION ===== */
+
+.filter-card {
+  background: #f1f2f7;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #e0e0e8;
+}
+
+/* GRID LAYOUT EXACT LIKE IMAGE */
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+/* INPUT STYLE */
+
+.filter-grid select,
+.filter-grid input {
+  height: 42px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #d2d4dc;
+  font-size: 14px;
+  background: #fff;
+}
+
+/* BUTTON SECTION RIGHT SIDE */
+
+.filter-actions {
+  margin-top: 20px;
+  text-align: right;
+}
+
+/* SEARCH BUTTON */
+
+.btn-search {
+  background: #26265a;
+  color: white;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.btn-search:hover {
+  background: #1f1f45;
+}
+
+/* CLEAR BUTTON */
+
+.btn-clear {
+  background: #3d3c70;
+  color: white;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.btn-clear:hover {
+  background: #2b2a5a;
+}
+
+/* EXPORT BUTTON */
+
+.btn-export {
+  background: #26265a;
+  color: white;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* ===== TABLE CARD ===== */
+
+.table-card {
+  background: #ffffff;
+  margin-top: 25px;
+  border-radius: 12px;
+  border: 1px solid #e4e6ef;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  overflow: hidden;
+}
+
+/* ===== TABLE ===== */
+
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1400px;
+}
+
+/* HEADER */
+
+.table-header {
+  background: #26265a;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.table-header th {
+  padding: 14px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #ffffff;
+  text-align: left;
+  border-right: 1px solid rgba(255,255,255,0.15);
+  white-space: nowrap;
+}
+
+.table-header th:last-child {
+  border-right: none;
+}
+
+/* BODY */
+
+.custom-table td {
+  padding: 13px 16px;
+  font-size: 13px;
+  color: #444;
+  border-bottom: 1px solid #f0f0f5;
+  white-space: nowrap;
+}
+
+/* Zebra */
+
+.custom-table tbody tr:nth-child(even) {
+  background-color: #f7f8ff;
+}
+
+/* Hover */
+
+.custom-table tbody tr:hover {
+  background-color: #eef0ff;
+}
+
+/* Scroll */
+
+.table-responsive {
+  max-height: 500px;
+  overflow-y: auto;
+  overflow-x: auto;
+}
+
+/* No Data */
+
+.no-data {
+  text-align: center;
+  padding: 70px 0;
+  color: #9a9ab0;
+  font-size: 14px;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+/* Export Button */
+.btn-export {
+  background: #2b2a5a;
+  color: white;
+  padding: 6px 18px;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.btn-export:hover {
+  background: #1f1e45;
+}
+
+/* React Select Fix */
+.react-select__control {
+  height: 40px !important;
+  border-radius: 6px !important;
+  border: 1px solid #d2d4dc !important;
+}
+
+.react-select__menu {
+  z-index: 9999 !important;
+}
