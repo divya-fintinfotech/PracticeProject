@@ -125,10 +125,11 @@ const LRRegister = () => {
         groupTypeCode: 8  // filter for Vendor only
       };
 
+
       const response = await api.post(
         "/financialLedgers/getAllFinancialLedgersByFilter",
         filterPayload
-      );
+      );  // ----
 
       console.log("Vendor API Response:", response.data);
 
@@ -208,6 +209,7 @@ const LRRegister = () => {
         "/transaction/getAllLRData",
         filterPayload // no paginate / page / size here
       );
+
 
       console.log("LR Data:", response.data);
       setLrData(response.data.body || []);
@@ -439,22 +441,22 @@ const LRRegister = () => {
               </button>
 
               <button
-  type="button"            // ← this prevents form submit
-  className="btn-clear"
-  onClick={() => {
-    setSelectedParty(null);
-    setSelectedVendor(null);
-    setSelectedVehicle(null);
-    setSelectedFromArea(null);
-    setSelectedToArea(null);
-    setStartDate(dayjs().format(""));
-    setEndDate(dayjs().format(""));
-    setSelectedMonth(null);
-    getLRDataFunction({});  // reset API data
-  }}
->
-  Clear
-</button>
+                type="button"            // ← this prevents form submit
+                className="btn-clear"
+                onClick={() => {
+                  setSelectedParty(null);
+                  setSelectedVendor(null);
+                  setSelectedVehicle(null);
+                  setSelectedFromArea(null);
+                  setSelectedToArea(null);
+                  setStartDate(dayjs().format(""));
+                  setEndDate(dayjs().format(""));
+                  setSelectedMonth(null);
+                  getLRDataFunction({});  // reset API data
+                }}
+              >
+                Clear
+              </button>
 
               <button className="btn-export">Export ▾</button>
             </div>
