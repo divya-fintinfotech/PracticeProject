@@ -1,8 +1,15 @@
 import React from "react";
+import dayjs from "dayjs";
 
-const LRTable = ({ data = [] }) => {
+const LRTable = ({ data }) => {
 
-  const safeData = Array.isArray(data) ? data : [];
+  if (!Array.isArray(data) || data.length === 0) {
+    return (
+      <div className="table-card">
+        <div className="no-data">No data found</div>
+      </div>
+    );
+  }
 
   return (
     <div className="table-card">
@@ -13,12 +20,12 @@ const LRTable = ({ data = [] }) => {
               <th>LR No</th>
               <th>LR Date</th>
               <th>Account Name</th>
-              <th>VehicalNo.</th>
-              <th>Container No.</th>
+              <th>Vehicle No</th>
+              <th>Container No</th>
               <th>Eway Bill No</th>
               <th>Product Name</th>
-              <th>From Location</th>
-              <th>To Location</th>
+              <th>fromArea</th>
+              <th>toArea</th>
               <th>Freight</th>
               <th>Advance</th>
               <th>Balance</th>
@@ -27,33 +34,28 @@ const LRTable = ({ data = [] }) => {
           </thead>
 
           <tbody>
-            {Array.isArray(safeData) && safeData.length > 0 ? (
-              safeData.map((item, index) => (
-                <tr key={index}>
-                  <td>{item.lrNo || "-"}</td>
-                  <td>{item.lrDate || "-"}</td>
-                  <td>{item.accountName || "-"}</td>
-                  <td>{item.vehicleNo || "-"}</td>
-                  <td>{item.containerNo || "-"}</td>
-                  <td>{item.ewayBillNo || "-"}</td>
-                  <td>{item.productName || "-"}</td>
-                  <td>{item.fromLocation || "-"}</td>
-                  <td>{item.toLocation || "-"}</td>
-                  <td>{item.freight || 0}</td>
-                  <td>{item.advance || 0}</td>
-                  <td>{item.balance || 0}</td>
-                  <td>{item.totalFreight || 0}</td>
-                </tr>
-              ))
-            ) : (
-              <tr>
-                <td colSpan="13" className="no-data">
-                  No data found
+            {data.map((item, index) => (
+              <tr key={index}>
+                <td>{item.lrNo ?? "-"}</td>
+                <td>
+                  {item.lrDate
+                    ? dayjs(item.lrDate).format("DD-MM-YYYY")
+                    : "-"}
                 </td>
+                <td>{item.accountName ?? "-"}</td>
+                <td>{item.vehicleNo ?? "-"}</td>
+                <td>{item.containerNo ?? "-"}</td>
+                <td>{item.ewayBillNo ?? "-"}</td>
+                <td>{item.productName ?? "-"}</td>
+                <td>{item.fromArea ?? "-"}</td>
+                <td>{item.toArea ?? "-"}</td>
+                <td>{item.freight ?? 0}</td>
+                <td>{item.advance ?? 0}</td>
+                <td>{item.balance ?? 0}</td>
+                <td>{item.totalFreight ?? 0}</td>
               </tr>
-            )}
+            ))}
           </tbody>
-
         </table>
       </div>
     </div>
